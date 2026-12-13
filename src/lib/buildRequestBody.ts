@@ -169,6 +169,17 @@ export function defaultFilename(operation: PolyDocOperation, imageType?: string)
   return 'document.pdf';
 }
 
+/** The gateway's 400 `details: [{ path, message }]` as `path: message; ...`, or undefined. */
+function formatValidationDetails(details: unknown): string | undefined {
+  if (!Array.isArray(details)) return undefined;
+  const parts: string[] = [];
+  for (const d of details) {
+    if (!isPlainObject(d) || typeof d.message !== 'string') continue;
+    parts.push(typeof d.path === 'string' && d.path ? `${d.path}: ${d.message}` : d.message);
+  }
+  return parts.length > 0 ? parts.join('; ') : undefined;
+}
+
 /**
  * Best-effort extraction of PolyDoc's `{ error, message }` from a thrown HTTP
  * error or an error response body, including the binary path where the body
@@ -187,7 +198,10 @@ export function extractApiErrorMessage(payloadInput: unknown): string | undefine
     }
   }
   if (isPlainObject(payload)) {
-    return (payload.message as string) ?? (payload.error as string) ?? undefined;
+    const message = (payload.message as string) ?? (payload.error as string) ?? undefined;
+    const details = formatValidationDetails(payload.details);
+    if (!details) return message;
+    return message ? `${message} (${details})` : details;
   }
   return undefined;
 }

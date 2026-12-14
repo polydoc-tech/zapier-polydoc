@@ -4,6 +4,13 @@ Each date is the day Zapier received the version, in Europe/Berlin time. 1.0.0 t
 have a `vX.Y.Z` tag. 1.0.4 has none: it reached Zapier after
 https://github.com/polydoc-tech/zapier-polydoc/pull/7 merged, without a tag.
 
+## 1.0.5 - 2026-12-14
+
+- When the PolyDoc API rejects a request at validation, the error message now names each
+  failing field and the reason. A missing issue date ends in
+  `(eInvoice.invoice.issueDate: must have required property 'issueDate')`. Before, the
+  message said only "Request validation failed".
+
 ## 1.0.4 - 2026-09-20
 
 - Generate E-Invoice: the Profile dropdown drops Minimum and Basic WL. Neither carries invoice lines, which EN 16931 requires (BR-16), and the PolyDoc API has answered both with 400 since 2026-09-19.

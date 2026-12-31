@@ -1,6 +1,6 @@
 # zapier-polydoc
 
-A [Zapier](https://zapier.com) integration for [PolyDoc](https://polydoc.tech), a REST API that converts HTML or URLs to **PDF**, captures **screenshots**, and generates **e-invoices** (Factur-X / ZUGFeRD hybrid PDF/A-3).
+A [Zapier](https://zapier.com) integration for [PolyDoc](https://polydoc.tech), an EU-hosted REST API that converts HTML or URLs to **PDF**, including tagged PDFs, and captures **screenshots**.
 
 Three actions:
 

@@ -2,15 +2,14 @@
   "name": "zapier-polydoc",
   "version": "1.0.5",
   "private": true,
-  "description": "Zapier integration for PolyDoc - HTML/URL to PDF, screenshots, and EU e-invoices (Factur-X / ZUGFeRD).",
+  "description": "Zapier integration for PolyDoc: HTML/URL to PDF, including tagged PDFs, and screenshots.",
   "keywords": [
     "polydoc",
     "pdf",
     "html-to-pdf",
     "screenshot",
-    "e-invoice",
-    "factur-x",
-    "zugferd",
+    "tagged-pdf",
+    "accessibility",
     "zapier"
   ],
   "license": "MIT",
